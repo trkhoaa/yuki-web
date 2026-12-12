@@ -2,38 +2,37 @@
 
 Website/dashboard for Yuki, built with React and Vite.
 
-## Routes
+## Root structure
 
-- Home: /
-- Dashboard: /dash
-- Account: /account
+- \`index.html\` — Home page at \`/\`.
+- \`dash/\` — Dashboard page at \`/dash/\`.
+- \`account/\` — Account page at \`/account/\`.
+- \`src/components/\` — shared header, navigation drawer, and application shell.
+- \`src/styles/\` — shared theme variables and global styles.
+- \`src/pages/HomePage.jsx\` — Home page content.
 
-## Project structure
-
-- index.html is the single root HTML entry point.
-- src/components contains shared components used on all pages.
-- src/pages/HomePage.jsx implements the Home page.
-- src/pages/dash contains the Dashboard page.
-- src/pages/account contains the Account page.
-- src/styles contains global styles and theme variables.
-
-The shared top bar and navigation drawer are implemented once in src/components and reused by all three routes.
+The same shared components are imported by all three page entry points. They are not copied into each page.
 
 ## Theme
 
-The website follows the device/browser light or dark preference through CSS prefers-color-scheme. There is no manual theme override or saved preference yet.
+The site follows the device/browser appearance preference using CSS \`prefers-color-scheme\`.
 
 ## Local development
 
 1. Install Node.js 20.19+ or 22.12+.
-2. Run npm install.
-3. Run npm run dev.
+2. Run \`npm install\`.
+3. Run \`npm run dev\`.
 
 ## Cloudflare Pages
 
 - Framework preset: Vite
-- Build command: npm run build
-- Build output directory: dist
+- Build command: \`npm run build\`
+- Build output directory: \`dist\`
 - Root directory: leave blank
 
-The production build is generated in dist/. Cloudflare Pages can serve the root index.html as the SPA fallback for /dash and /account as long as there is no top-level 404.html in the build output.
+Vite builds three HTML entry points into the same output:
+- \`dist/index.html\`
+- \`dist/dash/index.html\`
+- \`dist/account/index.html\`
+
+The \`public/_redirects\` file redirects the short paths \`/dash\` and \`/account\` to their directory URLs with trailing slashes.
