@@ -1,27 +1,23 @@
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useState } from "react";
 import TopBar from "./TopBar.jsx";
 import NavigationDrawer from "./NavigationDrawer.jsx";
 import "./AppShell.css";
 
-export default function AppShell({ children }) {
+export default function AppShell({ children, currentPage }) {
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
-  const location = useLocation();
 
-  useEffect(() => {
+  function closeNavigation() {
     setIsNavigationOpen(false);
-  }, [location.pathname]);
+  }
 
   return (
     <div className="app-shell">
-      <TopBar
-        isNavigationOpen={isNavigationOpen}
-        onMenuClick={() => setIsNavigationOpen((isOpen) => !isOpen)}
-      />
+      <TopBar onMenuClick={() => setIsNavigationOpen((open) => !open)} />
 
       <NavigationDrawer
         isOpen={isNavigationOpen}
-        onClose={() => setIsNavigationOpen(false)}
+        currentPage={currentPage}
+        onClose={closeNavigation}
       />
 
       <main className="page-content">{children}</main>
