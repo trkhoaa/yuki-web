@@ -59,16 +59,15 @@
   letter-spacing: -0.025em;
 }
 
-.top-bar__brand-mark {
-  display: grid;
+.top-bar__brand-avatar {
+  display: block;
   width: 34px;
   height: 34px;
-  place-items: center;
+  flex: 0 0 auto;
+  overflow: hidden;
   border-radius: 11px;
   background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 1rem;
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .top-bar__account {
