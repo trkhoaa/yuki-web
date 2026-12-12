@@ -8,7 +8,7 @@ const projectRoot = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [react()],
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         home: resolve(projectRoot, "index.html"),
         dashboard: resolve(projectRoot, "dash/index.html"),
