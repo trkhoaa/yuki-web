@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom";
 import "./TopBar.css";
 
-export default function TopBar({ isNavigationOpen, onMenuClick }) {
+export default function TopBar({ onMenuClick }) {
   return (
     <header className="top-bar">
       <div className="top-bar__inner">
@@ -9,27 +8,22 @@ export default function TopBar({ isNavigationOpen, onMenuClick }) {
           className="icon-button top-bar__menu"
           type="button"
           onClick={onMenuClick}
-          aria-label={isNavigationOpen ? "Đóng điều hướng" : "Mở điều hướng"}
-          aria-expanded={isNavigationOpen}
+          aria-label="Mở điều hướng"
           aria-controls="site-navigation"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            {isNavigationOpen ? (
-              <path d="m6 6 12 12M18 6 6 18" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            )}
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
 
-        <Link className="top-bar__brand" to="/" aria-label="Yuki - Trang chủ">
+        <a className="top-bar__brand" href="/" aria-label="Yuki - Trang chủ">
           <span className="top-bar__brand-mark">Y</span>
           <span>Yuki</span>
-        </Link>
+        </a>
 
-        <Link
+        <a
           className="icon-button top-bar__account"
-          to="/account"
+          href="/account/"
           aria-label="Tài khoản"
           title="Tài khoản"
         >
@@ -37,7 +31,7 @@ export default function TopBar({ isNavigationOpen, onMenuClick }) {
             <circle cx="12" cy="8" r="3.5" />
             <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
           </svg>
-        </Link>
+        </a>
       </div>
     </header>
   );
