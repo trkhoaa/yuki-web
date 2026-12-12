@@ -1,10 +1,9 @@
-import { NavLink } from "react-router-dom";
 import "./NavigationDrawer.css";
 
 const navigationItems = [
-  { label: "Home", to: "/", icon: "home", end: true },
-  { label: "Dashboard", to: "/dash", icon: "dashboard" },
-  { label: "Account", to: "/account", icon: "account" },
+  { id: "home", label: "Home", href: "/", icon: "home" },
+  { id: "dash", label: "Dashboard", href: "/dash/", icon: "dashboard" },
+  { id: "account", label: "Account", href: "/account/", icon: "account" },
 ];
 
 function NavigationIcon({ name }) {
@@ -35,7 +34,11 @@ function NavigationIcon({ name }) {
   );
 }
 
-export default function NavigationDrawer({ isOpen, onClose }) {
+export default function NavigationDrawer({
+  isOpen,
+  currentPage,
+  onClose,
+}) {
   return (
     <>
       <button
@@ -56,19 +59,20 @@ export default function NavigationDrawer({ isOpen, onClose }) {
 
         <nav className="navigation-drawer__links">
           {navigationItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                "navigation-link" + (isActive ? " is-active" : "")
+            <a
+              key={item.id}
+              href={item.href}
+              className={
+                "navigation-link" +
+                (currentPage === item.id ? " is-active" : "")
               }
               onClick={onClose}
               tabIndex={isOpen ? 0 : -1}
+              aria-current={currentPage === item.id ? "page" : undefined}
             >
               <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
-            </NavLink>
+            </a>
           ))}
         </nav>
 
