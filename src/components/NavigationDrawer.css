@@ -1,7 +1,10 @@
 .navigation-backdrop {
   position: fixed;
   z-index: 39;
-  inset: 72px 0 0;
+  top: 72px;
+  right: 0;
+  left: 0;
+  height: calc(100vh - 72px);
   visibility: hidden;
   border: 0;
   background: rgba(8, 13, 22, 0.42);
@@ -21,12 +24,16 @@
   position: fixed;
   z-index: 40;
   top: 72px;
-  bottom: 0;
+  bottom: auto;
   left: 0;
   display: flex;
   width: min(288px, calc(100vw - 48px));
+  height: calc(100vh - 72px);
   flex-direction: column;
-  padding: 24px 16px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 16px calc(18px + env(safe-area-inset-bottom, 0px));
   border-right: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -97,6 +104,14 @@
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
   font-size: 0.8rem;
+}
+
+/* Use the dynamic viewport on mobile Safari so the drawer tracks the visible screen. */
+@supports (height: 100dvh) {
+  .navigation-backdrop,
+  .navigation-drawer {
+    height: calc(100dvh - 72px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
