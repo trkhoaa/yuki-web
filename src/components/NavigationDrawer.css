@@ -1,0 +1,108 @@
+.navigation-backdrop {
+  position: fixed;
+  z-index: 39;
+  inset: 72px 0 0;
+  visibility: hidden;
+  border: 0;
+  background: rgba(8, 13, 22, 0.42);
+  opacity: 0;
+  cursor: default;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+}
+
+.navigation-backdrop.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.navigation-drawer {
+  position: fixed;
+  z-index: 40;
+  top: 72px;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: min(288px, calc(100vw - 48px));
+  flex-direction: column;
+  padding: 24px 16px 18px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transform: translateX(-105%);
+  transition: transform 200ms ease;
+}
+
+.navigation-drawer.is-open {
+  transform: translateX(0);
+}
+
+.navigation-drawer__heading {
+  padding: 0 12px 14px;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navigation-drawer__links {
+  display: grid;
+  gap: 6px;
+}
+
+.navigation-link {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.navigation-link:hover {
+  background: var(--surface-soft);
+  color: var(--text-primary);
+}
+
+.navigation-link.is-active {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.navigation-link svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.navigation-drawer__footer {
+  margin-top: auto;
+  padding: 16px 12px 4px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-backdrop,
+  .navigation-drawer,
+  .navigation-link {
+    transition: none;
+  }
+}
