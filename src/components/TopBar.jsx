@@ -1,4 +1,7 @@
+import yukiAvatar from "../../916F35EE-AC4C-44E6-8C5D-6902C69246E2.gif";
 import "./TopBar.css";
+
+const YUKI_DOCUMENTATION_URL = "https://github.com/trkhoaa/yuki-bot#readme";
 
 export default function TopBar({ onMenuClick }) {
   return (
@@ -17,19 +20,27 @@ export default function TopBar({ onMenuClick }) {
         </button>
 
         <a className="top-bar__brand" href="/" aria-label="Yuki - Trang chủ">
-          <span className="top-bar__brand-mark">Y</span>
+          <img
+            className="top-bar__brand-avatar"
+            src={yukiAvatar}
+            alt="Yuki Bot"
+            width="34"
+            height="34"
+          />
           <span>Yuki</span>
         </a>
 
         <a
           className="icon-button top-bar__account"
-          href="/account/"
-          aria-label="Tài khoản"
-          title="Tài khoản"
+          href={YUKI_DOCUMENTATION_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Tài liệu Yuki"
+          title="Tài liệu"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.5" />
-            <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
+            <path d="M6.5 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5z" />
+            <path d="M14.5 3.8V8h4M9 12h7M9 15.5h7" />
           </svg>
         </a>
       </div>
