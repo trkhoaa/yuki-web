@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import "./HomePage.css";
 
 export default function HomePage() {
@@ -16,13 +15,13 @@ export default function HomePage() {
           chủ Discord, cấu hình bot và tài khoản của mình.
         </p>
         <div className="home-page__actions">
-          <Link className="home-page__primary-link" to="/dash">
+          <a className="home-page__primary-link" href="/dash/">
             Mở Dashboard
             <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="home-page__secondary-link" to="/account">
+          </a>
+          <a className="home-page__secondary-link" href="/account/">
             Tài khoản
-          </Link>
+          </a>
         </div>
       </div>
 
